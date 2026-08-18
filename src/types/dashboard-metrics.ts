@@ -8,7 +8,8 @@ export type MetricCategory =
   | 'equipment'   // 設備管理
   | 'tasks'       // 任務管理
   | 'customers'   // 客戶服務
-  | 'system';     // 系統設定
+  | 'system'      // 系統設定
+  | 'operation';  // 🔥 新增：營運監控
 
 // 顯示類型
 export type DisplayType = 
@@ -19,8 +20,10 @@ export type DisplayType =
   | 'CHART_PIE'   // 圓餅圖
   | 'CHART_LINE'  // 折線圖
   | 'LIST'        // 列表 (前N筆)
-  | 'TABLE';      // 表格
-
+  | 'TABLE'       // 表格
+  | 'STAFF_BOARD'        // 🔥 新增：員工工作量看板
+  | 'CONVERSATION_FEED'  // 🔥 新增：對話監控流
+  | 'PROJECT_BOARD';     // 🔥 新增：專案健康看板
 // 時間範圍
 export type DateRange = 
   | 'ALL'         // 全部

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useHasPermission } from "../../../hooks/useUserProfile";
 import PmTodoManager from "../pm/todo/PmTodoManager";
+import ProjectCalendar from "./ProjectCalendar";
 
 // ✅ 1. 引入剛剛建立好的工業級 PM 任務模組
 
@@ -75,8 +76,9 @@ export default function PmDashboard() {
         
         {/* 這裡就是剛剛封裝好的聰明元件 (Smart Component) */}
         <PmTodoManager />
+        <ProjectCalendar />
       </div>
-
+            
     </div>
   );
 }

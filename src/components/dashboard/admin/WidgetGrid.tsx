@@ -1,3 +1,4 @@
+// src/components/dashboard/admin/WidgetGrid.tsx
 'use client';
 
 import GridLayout from 'react-grid-layout';
@@ -12,7 +13,6 @@ interface WidgetGridProps {
   widgets: WidgetWithLayout[];
   globalTimeRange: { start: Date; end: Date };
   onLayoutChange: (layout: Layout) => void;
-  // 🔥 新增：拖動結束時觸發
   onDragStop: (layout: Layout) => void;
   onRemove: (widgetId: string) => void;
 }
@@ -21,7 +21,7 @@ export function WidgetGrid({
   widgets,
   globalTimeRange,
   onLayoutChange,
-  onDragStop,     // 🔥 接收
+  onDragStop,
   onRemove,
 }: WidgetGridProps) {
   const layout: Layout = widgets.map((w) => ({
@@ -46,15 +46,13 @@ export function WidgetGrid({
     <GridLayout
       className="layout"
       layout={layout}
-      {...({
-        cols: 12,
-        rowHeight: 100,
-        width: 1200,
-      } as any)}
+      cols={12}
+      rowHeight={100}
+      width={1200}
       draggableHandle=".drag-handle"
       onLayoutChange={onLayoutChange}
-      // 🔥 新增：只在拖動結束時觸發
-      onDragStop={(newLayout) => onDragStop(newLayout)}
+      onDragStop={onDragStop}  // ← 直接傳遞，不包裝
+      {...({} as any)} 
     >
       {gridItems}
     </GridLayout>

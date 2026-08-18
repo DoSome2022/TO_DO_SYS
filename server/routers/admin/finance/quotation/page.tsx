@@ -280,8 +280,17 @@ createFromQuotation: protectedProcedure
     // 2. 計算總金額
     const totalAmount = input.items.reduce((sum, item) => sum + item.customerPrice, 0);
 
+// 更系统的编号生成方式
+// const year = new Date().getFullYear();
+// const count = await ctx.db.invoice.count({
+//   where: {
+//     invoiceNo: { startsWith: `REC-${year}` }
+//   }
+// });
+// const invoiceNo = `REC-${year}-${String(count + 1).padStart(4, '0')}`;
+
     // 3. 產生收據編號（可自訂規則）
-    const invoiceNo = `INV-${Date.now()}`;
+    const invoiceNo = `REC-${Date.now()}`;
 
     // 4. 建立收據
     const invoice = await ctx.db.invoice.create({

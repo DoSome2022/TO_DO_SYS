@@ -310,5 +310,43 @@ export const DASHBOARD_METRICS: MetricDefinition[] = [
     defaultConfig: { dateRange: "THIS_WEEK", limit: 10 },
   },
 
+  // ============================================================
+  // 🔥 新增：營運監控指標 (放在陣列最後)
+  // ============================================================
 
+  // 1. 員工工作量監控
+  {
+    key: "staff_workload",
+    label: "👥 員工工作量監控",
+    description: "所有員工當前被指派的工作項目與完成狀態，可點擊展開查看詳細",
+    category: "operation",  // ← 新分類
+    displayType: "STAFF_BOARD",  // ← 新類型（大寫）
+    icon: "Users",
+    resolveRelations: [],
+    defaultConfig: {},
+  },
+
+  // 2. 全系統對話監控
+  {
+    key: "conversation_feed",
+    label: "💬 全系統對話監控",
+    description: "所有專案、報價、版本審核的最新對話，Admin 可一覽無遺",
+    category: "operation",
+    displayType: "CONVERSATION_FEED",  // ← 新類型（大寫）
+    icon: "MessageSquare",
+    resolveRelations: [],
+    defaultConfig: {},
+  },
+
+  // 3. 專案健康看板
+  {
+    key: "project_health_board",
+    label: "📊 專案健康看板",
+    description: "所有進行中專案的進度、健康度、風險與延遲狀況",
+    category: "operation",
+    displayType: "PROJECT_BOARD",  // ← 新類型（大寫）
+    icon: "Briefcase",
+    resolveRelations: [],
+    defaultConfig: {},
+  },
 ];

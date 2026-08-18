@@ -102,9 +102,7 @@
 //   );
 // }
 
-// src/components/dashboard/admin/widgeCard.tsx
-
-
+// components/dashboard/admin/WidgeCard.tsx
 'use client';
 
 import { api } from '@/utils/api';
@@ -119,6 +117,10 @@ import { ListWidget } from './widgets/ListWidget';
 import { TableWidget } from './widgets/TableWidget';
 import { NumberWidget } from './widgets/NumberWidet';
 
+// 🔥 新增：三個營運監控 Widget
+import { StaffWorkloadWidget } from './widgets/StaffWorkloadWidget';
+import { ConversationFeedWidget } from './widgets/ConversationFeedWidget';
+import { ProjectHealthWidget } from './widgets/ProjectHealthWidget';
 
 interface WidgetCardProps {
   widget: WidgetWithLayout;
@@ -126,6 +128,7 @@ interface WidgetCardProps {
   onRemove: () => void;
 }
 
+// 🔥 修改：擴充 componentMap，加入新的 Widget
 const componentMap: Record<string, React.FC<any>> = {
   NUMBER: NumberWidget,
   RATIO: RatioWidget,
@@ -135,14 +138,16 @@ const componentMap: Record<string, React.FC<any>> = {
   CHART_LINE: ChartWidget,
   LIST: ListWidget,
   TABLE: TableWidget,
+  // 🔥 新增三個
+  STAFF_BOARD: StaffWorkloadWidget,
+  CONVERSATION_FEED: ConversationFeedWidget,
+  PROJECT_BOARD: ProjectHealthWidget,
 };
 
 export function WidgetCard({ widget, globalTimeRange, onRemove }: WidgetCardProps) {
   const metricConfig = DASHBOARD_METRICS.find(
     (m) => m.key === widget.metricKey,
   ) as MetricDefinition | undefined;
-
-
 
   const { data, isLoading, error } = api.adminDashboard.queryMetric.useQuery(
     {
@@ -205,4 +210,3 @@ export function WidgetCard({ widget, globalTimeRange, onRemove }: WidgetCardProp
     </div>
   );
 }
-

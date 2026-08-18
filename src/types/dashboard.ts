@@ -3,7 +3,7 @@ import type { MetricDefinition } from './dashboard-metrics';
 
 /** 儀表板 Widget 的佈局資訊（對應 react-grid-layout 的 Layout 介面） */
 export interface DashboardWidgetLayout {
-  i: string;          // ← 這是 react-grid-layout 必備的 key
+  i: string;
   x: number;
   y: number;
   w: number;
@@ -25,7 +25,6 @@ export interface WidgetFromDb {
   isVisible: boolean;
   createdAt: Date;
   updatedAt: Date;
-  /** 資料庫中存的是 Json，使用時需轉為 DashboardWidgetLayout */
   layout?: DashboardWidgetLayout;
 }
 
@@ -34,9 +33,7 @@ export interface WidgetWithLayout {
   id: string;
   metricKey: string;
   layout: DashboardWidgetLayout;
-  /** 可選的客製標題 */
   customTitle?: string | null;
-  /** 可選的指標定義完整資訊 */
   metricDefinition?: MetricDefinition;
 }
 
@@ -74,4 +71,50 @@ export interface SaveDashboardInput {
     filterConfig?: unknown;
     chartConfig?: unknown;
   }>;
+}
+
+// ============================================================
+// 🔥 新增：DashboardMetric 型別
+// ============================================================
+
+/** 指標顯示類型 */
+export type WidgetDisplayType =
+  | 'number'
+  | 'chart'
+  | 'table'
+  | 'project_board'
+  | 'conversation_feed'
+  | 'staff_board'
+  | 'equipment_board'
+  | 'timeline';
+
+/** 指標類別 */
+export type MetricCategory =
+  | 'users'
+  | 'projects'
+  | 'sales'
+  | 'equipment'
+  | 'tasks'
+  | 'customers'
+  | 'system'
+  | 'operation';
+
+/** Dashboard 指標定義（完整版） */
+export interface DashboardMetric {
+  key: string;
+  label: string;
+  description: string;
+  category: MetricCategory;
+  displayType: WidgetDisplayType;
+  icon: string;
+  defaultLayout?: { w: number; h: number };
+  queryFn?: (db: any, filters?: any) => Promise<any>;
+}
+
+/** 每個 Widget 可配置的操作 */
+export interface WidgetAction {
+  type: 'navigate' | 'modal' | 'api' | 'quick_action';
+  label: string;
+  action: string;
+  params?: Record<string, any>;
 }

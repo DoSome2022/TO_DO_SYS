@@ -1,3 +1,5 @@
+//src/app/dashboard/workversions/_components/VersionListSidebar.tsx
+
 "use client";
 import { cn } from "@/lib/utils"; // shadcn 內建工具
 
@@ -17,9 +19,10 @@ export function VersionListSidebar({ versions, selectedId, onSelect }: any) {
               : "hover:bg-muted text-foreground"
           )}
         >
-          <div className="font-medium">{v.versionName}</div>
-          <div className="text-xs opacity-70 mt-1">
-            {new Date(v.createdAt).toLocaleDateString()}
+          <div className="font-medium truncate">{v.versionName}</div>
+          <div className="flex items-center justify-between text-xs opacity-70 mt-1">
+            <span>{v.user?.name || "未知用戶"}</span>
+            <span>{new Date(v.createdAt).toLocaleDateString()}</span>
           </div>
         </button>
       ))}

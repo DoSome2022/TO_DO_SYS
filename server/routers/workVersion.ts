@@ -8,33 +8,30 @@ import { format } from "date-fns";
 
 export const WorkVersionRouter = router({
     // 1. 員工功能：建立新版本，上傳到專案池子 (不綁定 Phase)
+    // server/routers/workVersion.ts
+
     createVersion: publicProcedure
         .input(z.object({
             projectId: z.string(),
             userId: z.string(),
-            versionName: z.string().optional(),
+            versionName: z.string().min(1, "版本名稱不能為空"), // ⭐ 加上驗證
             note: z.string().optional(),
-            // 👇 直接改為接收「字串」即可，因為前端已經把檔案傳到 OSS 並拿到網址了
-            contentUrl: z.string().optional(), 
+            contentUrl: z.string().optional(),
         }))
         .mutation(async ({ input }) => {
-              // ⭐ 如果沒填版本名稱，自動產生一個
-    const versionName = input.versionName || `未命名版本 ${format(new Date(), "yyyy/MM/dd HH:mm")}`;
-
-            // 直接將網址與其他資料一起寫入 PostgreSQL，非常乾淨！
+            // 如果前端沒傳，後端不再自動生成（因為已經 required）
             const newVersion = await db.workVersion.create({
                 data: {
                     projectId: input.projectId,
                     userId: input.userId,
-                    versionName,
+                    versionName: input.versionName, // ⭐ 直接使用
                     note: input.note,
-                    contentUrl: input.contentUrl, // ★ 存入前端傳過來的字串網址
+                    contentUrl: input.contentUrl,
                 },
             });
             return newVersion;
         }),
-
-        
+            
 
     // 2. PM 功能：將指定的版本從池子中挑選出來，綁定到特定的「階段」
     assignVersionToPhase: publicProcedure

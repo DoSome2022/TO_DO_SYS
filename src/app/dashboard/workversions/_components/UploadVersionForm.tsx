@@ -1,3 +1,5 @@
+//src/app/dashboard/workversions/_components/UploadVersionForm.tsx
+
 "use client";
 
 import { useState } from "react";
@@ -6,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
-import { UploadCloud, File as FileIcon, Loader2, Send } from "lucide-react";
+import { UploadCloud, File as FileIcon, Loader2, Send, Tag } from "lucide-react";
 import { trpc } from "../../../../../trpc/client";
 
 export function UploadVersionForm({
@@ -18,6 +20,7 @@ export function UploadVersionForm({
   userId: string;
   onSuccess: () => void;
 }) {
+  const [versionName, setVersionName] = useState("");
   const [note, setNote] = useState("");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
@@ -27,6 +30,7 @@ export function UploadVersionForm({
   const createMutation = trpc.WorkVersion.createVersion.useMutation({
     onSuccess: () => {
       toast.success("版本建立成功！");
+      setVersionName("");
       setNote("");
       setSelectedFile(null);
       setUploadProgress(0);
@@ -58,7 +62,12 @@ export function UploadVersionForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // ⭐ 只要備註有填就可以送出（沒有檔案也可以）
+    // ⭐ 版本名稱必填
+    if (!versionName.trim()) {
+      return toast.warning("請輸入版本名稱");
+    }
+
+    // 備註仍然可以是選填
     if (!note.trim()) {
       return toast.warning("請輸入版本備註");
     }
@@ -69,7 +78,6 @@ export function UploadVersionForm({
 
       let publicUrl: string | undefined;
 
-      // ⭐ 如果有選檔案才上傳，沒有就直接略過
       if (selectedFile) {
         const { uploadUrl, publicUrl: url } = await getPresignedUrl.mutateAsync({
           fileName: selectedFile.name,
@@ -79,12 +87,12 @@ export function UploadVersionForm({
         publicUrl = url;
       }
 
-      // 建立版本（沒有 versionName → 後端自動生成）
       await createMutation.mutateAsync({
         projectId,
         userId,
+        versionName: versionName.trim(), // ⭐ 傳入用戶自訂的名稱
         note: note.trim(),
-        contentUrl: publicUrl, // 沒選檔案就是 undefined
+        contentUrl: publicUrl,
       });
     } catch (error: any) {
       toast.error(`失敗: ${error.message}`);
@@ -98,7 +106,18 @@ export function UploadVersionForm({
     <form onSubmit={handleSubmit} className="space-y-3">
       <h3 className="font-semibold text-sm">建立新版本</h3>
 
-      {/* ⭐ Textarea 是必填 */}
+      {/* ⭐ 新增：版本名稱輸入（必填） */}
+      <div>
+        <Input
+          placeholder="版本名稱（必填）例如：v1.0 首版設計"
+          value={versionName}
+          onChange={(e) => setVersionName(e.target.value)}
+          disabled={isUploading}
+          className="text-sm"
+        />
+      </div>
+
+      {/* ⭐ 備註（必填） */}
       <Textarea
         placeholder="版本備註（必填）例如：修正了登入頁的 RWD 問題"
         value={note}
@@ -107,7 +126,7 @@ export function UploadVersionForm({
         rows={2}
       />
 
-      {/* ⭐ 選擇檔案改成選填 */}
+      {/* ⭐ 選擇檔案（選填） */}
       <div className="border-2 border-dashed rounded-lg p-3 text-center hover:bg-muted/50 transition-colors">
         <Input
           type="file"
@@ -135,7 +154,7 @@ export function UploadVersionForm({
         </div>
       )}
 
-      <Button type="submit" className="w-full" disabled={isUploading || !note.trim()}>
+      <Button type="submit" className="w-full" disabled={isUploading || !versionName.trim() || !note.trim()}>
         {isUploading ? (
           <>
             <Loader2 className="w-4 h-4 mr-2 animate-spin" />

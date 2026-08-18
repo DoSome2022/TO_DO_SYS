@@ -1,3 +1,4 @@
+//src/components/dashboard/admin/AdminDashboardCustomizable.tsx
 'use client';
 
 import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
