@@ -73,14 +73,17 @@ export default function ProjectsClient({ projects }: Props) {
   // ── 狀態 ──
   const [search, setSearch] = useState("");
   const [showArchived, setShowArchived] = useState(false);
-  const [groupByCustomer, setGroupByCustomer] = useState(true);
+  const [groupByCustomer, setGroupByCustomer] = useState(false);
   const [expandedCustomers, setExpandedCustomers] = useState<Set<string>>(
     new Set()
   );
+  // 新增：排序狀態
+  // "default" | "dateDesc" | "dateAsc"
+  const [sortOrder, setSortOrder] = useState<string>("default");
 
-  // ── 過濾專案 ──
+  // ── 過濾 + 前端本地排序（只改前端，後端不變） ──
   const filtered = useMemo(() => {
-    return projects.filter((p) => {
+    let list = projects.filter((p) => {
       // 搜尋過濾
       if (search) {
         const q = search.toLowerCase();
@@ -100,7 +103,33 @@ export default function ProjectsClient({ projects }: Props) {
 
       return true;
     });
-  }, [projects, search, showArchived]);
+
+    // 前端本地排序邏輯
+    if (sortOrder === "dateDesc") {
+      // 截止日由新到舊，無截止日放最後
+      list.sort((a, b) => {
+        const dateA = a.endDate ? new Date(a.endDate).getTime() : null;
+        const dateB = b.endDate ? new Date(b.endDate).getTime() : null;
+        if (dateA === null && dateB === null) return 0;
+        if (dateA === null) return 1;
+        if (dateB === null) return -1;
+        return dateB - dateA;
+      });
+    } else if (sortOrder === "dateAsc") {
+      // 截止日由舊到新，無截止日放最後
+      list.sort((a, b) => {
+        const dateA = a.endDate ? new Date(a.endDate).getTime() : null;
+        const dateB = b.endDate ? new Date(b.endDate).getTime() : null;
+        if (dateA === null && dateB === null) return 0;
+        if (dateA === null) return 1;
+        if (dateB === null) return -1;
+        return dateA - dateB;
+      });
+    }
+    // default：維持原始陣列順序，不做排序
+
+    return list;
+  }, [projects, search, showArchived, sortOrder]);
 
   // ── 按客戶分組 ──
   const grouped = useMemo(() => {
@@ -109,7 +138,6 @@ export default function ProjectsClient({ projects }: Props) {
     const map = new Map<string, Project[]>();
     for (const p of filtered) {
       const key = p.customer?.id || "__no_customer__";
-      const label = getCustomerName(p.customer);
       if (!map.has(key)) {
         map.set(key, []);
       }
@@ -155,6 +183,21 @@ export default function ProjectsClient({ projects }: Props) {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
+
+        {/* 排序下拉（新增） */}
+        <Select
+          value={sortOrder}
+          onValueChange={setSortOrder}
+        >
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder="排序方式" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="default">預設順序</SelectItem>
+            <SelectItem value="dateDesc">截止日：新 → 舊</SelectItem>
+            <SelectItem value="dateAsc">截止日：舊 → 新</SelectItem>
+          </SelectContent>
+        </Select>
 
         {/* 分組開關 */}
         <Select
@@ -247,7 +290,7 @@ export default function ProjectsClient({ projects }: Props) {
                   </div>
                 </div>
 
-                {/* 客戶底下的專案列表 */}
+                {/* 客戶底下的專案列表（組內順序沿用filtered已排好的結果） */}
                 {isExpanded && (
                   <div className="divide-y divide-gray-100">
                     {customerProjects.map((project) => (

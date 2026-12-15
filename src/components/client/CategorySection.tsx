@@ -25,7 +25,7 @@ export function CategorySection({ category, products, isLoggedIn }: Props) {
   const [expanded, setExpanded] = useState(true);
 
   return (
-    <div>
+    <div className="mx-5">
       {/* 分類標題 */}
       <div
         className="flex items-center gap-3 mb-8 cursor-pointer group"
@@ -71,19 +71,19 @@ export function CategorySection({ category, products, isLoggedIn }: Props) {
   className="w-96 bg-neutral-900 border-neutral-700 text-neutral-100 p-5 shadow-2xl"
 >
   {/* 商品名稱 */}
-  <h3 className="text-lg font-bold text-amber-500 mb-2">
+  {/* <h3 className="text-lg font-bold text-amber-500 mb-2">
     {product.productName}
-  </h3>
+  </h3> */}
 
   {/* 商品描述 */}
   {product.productDescription && (
-    <p className="text-sm text-neutral-400 mb-4 line-clamp-3">
+    <p className="text-sm text-neutral-400 mb-4">
       {product.productDescription}
     </p>
   )}
 
   {/* 參考預算 */}
-  {product.referencePrice && (
+  {/* {product.referencePrice && (
     <div className="flex items-center gap-2 p-3 bg-neutral-950 rounded-lg border border-neutral-800 mb-4">
       <DollarSign className="w-5 h-5 text-amber-500 shrink-0" />
       <div>
@@ -93,14 +93,14 @@ export function CategorySection({ category, products, isLoggedIn }: Props) {
         </p>
       </div>
     </div>
-  )}
+  )} */}
 
   {/* 🆕 同類商品 */}
   {products.length > 1 && (
     <div>
       <p className="text-xs text-neutral-500 mb-2 flex items-center gap-1">
         <Tag className="w-3 h-3" />
-        同類型作品（{products.length}）
+        同類型作品（{products.length - 1}）
       </p>
       <div className="flex flex-wrap gap-2">
         {products

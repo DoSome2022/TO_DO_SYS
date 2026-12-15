@@ -137,6 +137,37 @@ export function useInvoicePrint() {
       };
 
       return (
+        <>
+          {/* 全域列印樣式：列印時只顯示 print-content */}
+          <style
+            dangerouslySetInnerHTML={{
+              __html: `
+                @media print {
+                  body * {
+                    visibility: hidden !important;
+                  }
+                  .print-content,
+                  .print-content * {
+                    visibility: visible !important;
+                  }
+                  .print-content {
+                    position: absolute !important;
+                    left: 0 !important;
+                    top: 0 !important;
+                    width: 210mm !important;
+                    margin: 0 auto !important;
+                    padding: 15mm !important;
+                    background: #fff !important;
+                    display: block !important;
+                  }
+                  @page {
+                    size: A4;
+                    margin: 0;
+                  }
+                }
+              `,
+            }}
+          />
         <div
           ref={printRef}
           className="print-content p-8 bg-white"
@@ -145,7 +176,7 @@ export function useInvoicePrint() {
           {/* 標題 */}
           <div className="text-center mb-8">
             <h1 className="text-2xl font-bold">收 據</h1>
-            <p className="text-sm text-gray-500 mt-1">INVOICE</p>
+            <p className="text-sm text-gray-500 mt-1">RECEIPT</p>
           </div>
 
           {/* 收據編號 + 狀態 */}
@@ -200,7 +231,7 @@ export function useInvoicePrint() {
                   <td className="py-2 text-right">{item.quantity}</td>
                   <td className="py-2 text-right">{fmtMoney(item.unitPrice)}</td>
                   <td className="py-2 text-right font-medium">
-                    {fmtMoney(item.amount)}   {/* ← amount 不是 subtotal */}
+                    {fmtMoney(item.amount)} 
                   </td>
                 </tr>
               ))}
@@ -273,10 +304,11 @@ export function useInvoicePrint() {
           )}
 
           {/* 頁尾 */}
-          <div className="text-center text-xs text-gray-400 mt-8 pt-4 border-t border-gray-200">
+          {/* <div className="text-center text-xs text-gray-400 mt-8 pt-4 border-t border-gray-200">
             <p>此表單為電腦自動產生，無需簽章</p>
-          </div>
+          </div> */}
         </div>
+        </>
       );
     },
     []

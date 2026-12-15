@@ -5,6 +5,7 @@ import { publicProcedure, router,
 } from "../trpc";
 import z from "zod";
 import bcrypt from "bcryptjs"; 
+import nodemailer from "nodemailer";
 
 
 export const customerRouter = router({
@@ -140,6 +141,7 @@ export const customerRouter = router({
       z.object({
         companyName: z.string().min(1, "請填寫公司名稱"),
         contactPhone: z.string().min(1, "請填寫聯絡電話"),
+        email: z.string().email("請填寫有效的 Email"),
         requirements: z.string().min(1, "請填寫具體需求"),
         referenceProjectId: z.string().nullable().optional(),
       })
@@ -187,6 +189,36 @@ export const customerRouter = router({
           }
         });
       }
+
+      // 寄送申請確認 Email 給客戶（失敗不影響申請提交結果）
+      try {
+        const transporter = nodemailer.createTransport({
+          service: "gmail",
+          auth: {
+            user: process.env.GMAIL_USER2,
+            pass: process.env.GMAIL_APP_PASSWORD2,
+          },
+        });
+
+        await transporter.sendMail({
+          from: process.env.GMAIL_USER2,
+          to: input.email,
+          subject: "我們已收到您的影像專案報價申請",
+          html: `
+            <h2>感謝您的申請</h2>
+            <p>${input.companyName} 您好，我們已收到您的影像專案報價申請，以下為您提交的資訊：</p>
+            <ul>
+              <li>公司 / 機構名稱：${input.companyName}</li>
+              <li>聯絡電話：${input.contactPhone}</li>
+              <li>需求描述：${input.requirements}</li>
+            </ul>
+            <p>我們將於 1–2 個工作天內與您聯繫，進行方案溝通。感謝您的支持！</p>
+          `,
+        });
+      } catch (error) {
+        console.error("寄送申請確認信失敗:", error);
+      }
+
       return { success: true, data: newRequest };
     }),
 

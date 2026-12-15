@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { FileText, Receipt, DollarSign } from "lucide-react";
 
 const financeTabs = [
-  { label: "報價單", href: "/admin/finance/quotations", icon: FileText },
+  { label: "報價單/發票", href: "/admin/finance/quotations", icon: FileText },
   { label: "收據", href: "/admin/finance/invoices", icon: Receipt },
   // { label: "尾款收據", href: "/admin/finance/payments", icon: DollarSign },
 ];

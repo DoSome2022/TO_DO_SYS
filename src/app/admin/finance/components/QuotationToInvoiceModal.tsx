@@ -176,7 +176,7 @@ export default function QuotationToInvoiceModal({ open, onClose, onSuccess, quot
             <div className="border-t pt-2">
               <p className="text-sm text-gray-500">將使用報價單的所有項目及客戶價格</p>
               <p className="text-lg font-semibold">
-                總金額：NT$ {toNumber(quotation.totalAmount).toLocaleString()}
+                總金額：$ {toNumber(quotation.totalAmount).toLocaleString()}
               </p>
             </div>
           </div>

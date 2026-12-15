@@ -3,7 +3,7 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
-import { Loader2, Search, Download, Upload } from "lucide-react";
+import { Loader2, Search, Download, Upload, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -207,10 +207,13 @@ export default function CustomerList() {
                 <td className="p-4">
                   <Link
                     href={`/admin/customer/${customer.id}`}
-                    className="text-blue-600 hover:underline"
+                    className="text-blue-600 hover:underline mr-5"
                   >
                     Edit / View
                   </Link>
+                  <button className="text-red-500 hover:text-red-700">
+                    <Trash2 className="w-4 h-4" />
+                  </button>
                 </td>
               </tr>
             ))}

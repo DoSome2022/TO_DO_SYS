@@ -10,15 +10,19 @@ export const DeliverableRouter = router({
     getOssUploadSignature: publicProcedure
         .input(z.object({
             fileName: z.string(), // 前端想上傳的檔名
+            contentType: z.string(), // 檔案類型，簽名時必須包埋，同前端 PUT 時帶的 header 一致
         }))
         .mutation(async ({ input }) => {
             // 產生一個唯一性的檔名，避免覆蓋
             const uniqueKey = `deliverables/${Date.now()}-${input.fileName}`;
-            
+
             // 產生一個有時效性的直傳 URL (假設 10 分鐘內有效)
+            // ★ 簽名冇包 Content-Type 而前端有帶 Content-Type header 的話，
+            //   OSS 會回 403 SignatureDoesNotMatch，所以必須一齊簽
             const signatureUrl = ossClient.signatureUrl(uniqueKey, {
                 expires: 600, // 600秒 = 10分鐘
                 method: 'PUT',
+                'Content-Type': input.contentType,
             });
 
             return {

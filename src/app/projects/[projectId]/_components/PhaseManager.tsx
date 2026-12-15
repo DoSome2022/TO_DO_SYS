@@ -61,13 +61,24 @@ export default function PhaseManager({ projectId }: { projectId: string }) {
     try {
       setUploadingPhaseId(phaseId);
 
-      const { uploadUrl, publicUrl, fileKey } = await getSignature.mutateAsync({ fileName: file.name });
+      // 冇 extension 嘅檔案 file.type 會係空字串，統一 fallback 避免簽名同實際 header 唔一致
+      const contentType = file.type || "application/octet-stream";
 
-      await fetch(uploadUrl, {
+      const { uploadUrl, publicUrl, fileKey } = await getSignature.mutateAsync({
+        fileName: file.name,
+        contentType,
+      });
+
+      const res = await fetch(uploadUrl, {
         method: "PUT",
         body: file,
-        headers: { "Content-Type": file.type },
+        headers: { "Content-Type": contentType },
       });
+
+      // fetch 唔會喺 4xx/5xx 自動 throw，要自己檢查，唔係會靜靜雞失敗仲照存 DB 記錄
+      if (!res.ok) {
+        throw new Error(`上傳 OSS 失敗 (狀態碼: ${res.status})`);
+      }
 
       await createDeliverable.mutateAsync({
         phaseId,

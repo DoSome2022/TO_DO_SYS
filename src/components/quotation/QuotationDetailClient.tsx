@@ -118,7 +118,7 @@ export default function QuotationDetailClient({
           <ArrowLeft className="w-5 h-5" />
           返回
         </button>
-        <div className="flex gap-3">
+        {/* <div className="flex gap-3">
           <button
             onClick={handlePrint}
             className="flex items-center gap-2 px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition"
@@ -133,7 +133,7 @@ export default function QuotationDetailClient({
             <Download className="w-4 h-4" />
             下載 PDF
           </button>
-        </div>
+        </div> */}
       </div>
 
       {/* 報價單主體 */}
@@ -186,7 +186,7 @@ export default function QuotationDetailClient({
         )}
 
         {/* 版本切換器 */}
-        {quotation.versions.length > 1 && (
+        {/* {quotation.versions.length > 1 && (
           <div className="px-8 py-4 border-b bg-yellow-50">
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center gap-2">
@@ -219,7 +219,7 @@ export default function QuotationDetailClient({
               </p>
             )}
           </div>
-        )}
+        )} */}
 
         {/* 報價內容 */}
         <div className="px-8 py-6">
@@ -272,7 +272,7 @@ export default function QuotationDetailClient({
           </div>
 
           {/* 價格說明 */}
-          <div className="mt-6 p-4 bg-gray-50 rounded-lg">
+          {/* <div className="mt-6 p-4 bg-gray-50 rounded-lg">
             <h3 className="font-semibold text-gray-900 mb-2">價格說明</h3>
             <div className="space-y-1 text-sm text-gray-600">
               <div className="flex justify-between">
@@ -286,13 +286,13 @@ export default function QuotationDetailClient({
                 * 有效期限：30 天內
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* 底部備註 */}
         <div className="px-8 py-4 border-t bg-gray-50 text-xs text-gray-500">
-          <p>此報價單為正式商業文件，請妥善保存。</p>
-          <p className="mt-1">如有任何問題，請聯繫您的專屬業務。</p>
+          {/* <p>此報價單為正式商業文件，請妥善保存。</p> */}
+          <p className="mt-1">如有任何問題，請盡快聯繫我們。</p>
         </div>
       </div>
     </div>

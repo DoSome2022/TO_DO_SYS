@@ -203,17 +203,18 @@ export default function QuotationDetailPage() {
               {quotation.project?.title ?? "—"}
             </p>
           </div>
-          <p className="text-2xl font-bold text-blue-600">
-            {fmtAmount(displayTotal)}  {/* ✅ 改用 displayTotal */}
-          </p>
+          {/* <p className="text-2xl font-bold text-blue-600">
+            {fmtAmount(displayTotal)}
+          </p> */}
         </div>
 
         {/* 內容 */}
         <div className="p-6 space-y-6">
           {/* 基本資訊網格 */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-            <InfoField label="報價單編號" value={quotation.number ?? '—'} />
-            <InfoField label="專案編號" value={quotation.project?.code ?? "—"} />
+            <InfoField label="報價單" value={quotation.id.slice(0, 8).toUpperCase()}/>
+            <InfoField label="發票編號" value={quotation.number ?? '—'} />
+            <InfoField label="專案編號" value={quotation.project?.id.slice(0, 10) ?? "—"} />
             <InfoField label="客戶名稱" value={quotation.customer?.name ?? "—"} />
             <InfoField label="公司抬頭" value={quotation.companyProfile?.name ?? "—"} />
             <InfoField label="業務" value={quotation.sales?.name ?? "—"} />
