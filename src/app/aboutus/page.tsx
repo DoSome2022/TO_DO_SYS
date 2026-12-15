@@ -86,7 +86,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Image from "next/image";
-import aboutbanner from '../../../public/about.avif'
+import aboutbanner from '../../../public/about.png'
 import "../globals.css";
 
 // 與 layout.tsx 完全一致字型配置

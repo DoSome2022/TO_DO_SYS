@@ -136,9 +136,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
 import Image from "next/image";
 // 圖片資源自行替換路徑
-import videoServiceImg from '../../../public/Service_production.avif';
-import vrServiceImg1 from '../../../public/Service_VR1.avif';
-import vrServiceImg2 from '../../../public/Service_VR2.avif';
+import videoServiceImg from '../../../public/Service_production.png';
+import vrServiceImg1 from '../../../public/Service_VR1.png';
+import vrServiceImg2 from '../../../public/Service_VR2.png';
 
 
 // 統一全域字型配置 (與 layout / about 完全一致)

@@ -81,7 +81,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react"; 
 import Image from 'next/image';
-import logo from '../../../public/logo.avif';
+import logo from '../../../public/logo.png';
 import { useState } from 'react';
 
 export function MainNavbar() {
