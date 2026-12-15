@@ -142,6 +142,7 @@ type ApplicationFormData = {
   companyName: string;
   contactPhone: string;
   requirements: string;
+  email: string;
 };
 
 // ── 把原本的元件改名 ──
@@ -251,6 +252,13 @@ const { data: product } = trpc.project.getPublicProducts.useQuery(undefined, {
         <input
           {...form.register("contactPhone")}
           placeholder="聯絡電話 *"
+          required
+          className="w-full bg-neutral-950 border border-neutral-800 text-white p-4 rounded-xl focus:border-amber-600 focus:outline-none transition-colors"
+        />
+        <input
+          {...form.register("email")}
+          type="email"
+          placeholder="Email（請確認無誤，將用於接收申請確認信）*"
           required
           className="w-full bg-neutral-950 border border-neutral-800 text-white p-4 rounded-xl focus:border-amber-600 focus:outline-none transition-colors"
         />

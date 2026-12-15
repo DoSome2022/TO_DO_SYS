@@ -163,6 +163,7 @@ const ROLE_NAV_CONFIG: Record<string, NavGroup[]> = {
         { label: "職位管理", href: "/admin/positions" },
         { label: "職權管理", href: "/admin/permission" },
         { label: "公司資料", href: "/admin/companies" },
+        { label: "公告管理", href: "/admin/announcements" },
       ],
     },
     {

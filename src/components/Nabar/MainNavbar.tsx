@@ -104,7 +104,8 @@ export function MainNavbar() {
     } else {
       navItems.push(
         { label: "發起申請", href: "/customer/apply" },
-        { label: "會員中心", href: "/customer/profile" }
+        { label: "會員中心", href: "/customer/profile" },
+        { label: "查看公告", href: "/customer/announcements" }
       );
     }
   } else {

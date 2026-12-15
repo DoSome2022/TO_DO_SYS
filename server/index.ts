@@ -4,6 +4,7 @@ import { adminPaymentRouter } from "./routers/admin/finance/payment/page";
 import { adminQuotationRouter } from "./routers/admin/finance/quotation/page";
 import { adminDashboardRouter } from "./routers/admindashoard";
 import { adminUserRouter } from "./routers/adminUser";
+import { announcementRouter } from "./routers/announcement";
 import { attachmentRouter } from "./routers/attachment";
 import { authRouter } from "./routers/auth";
 import { calendarRouter } from "./routers/calendar";
@@ -71,6 +72,7 @@ export const appRouter = router({
     adminPayment:adminPaymentRouter,
     adminQuotation:adminQuotationRouter,
     purchase: purchaseRouter,
+    announcement: announcementRouter,
     auth_:authRouter,
     calendar: calendarRouter,
 });

@@ -15,8 +15,8 @@ export const authRouter = router({
       const transporter = nodemailer.createTransport({
         service: "gmail",
         auth: {
-          user: process.env.GMAIL_USER,
-          pass: process.env.GMAIL_APP_PASSWORD,
+          user: process.env.GMAIL_USER2 || process.env.GMAIL_USER,
+          pass: process.env.GMAIL_APP_PASSWORD2 || process.env.GMAIL_APP_PASSWORD,
         },
       });
 
@@ -25,7 +25,7 @@ export const authRouter = router({
 
       try {
         await transporter.sendMail({
-          from: process.env.GMAIL_USER,
+          from: process.env.GMAIL_USER2 || process.env.GMAIL_USER,
           to: email,
           subject: "重設您的密碼",
           html: `

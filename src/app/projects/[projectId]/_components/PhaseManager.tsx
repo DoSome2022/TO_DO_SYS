@@ -26,6 +26,23 @@ export default function PhaseManager({ projectId }: { projectId: string }) {
   const [selectedVersionForDetail, setSelectedVersionForDetail] = useState<any>(null);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
 
+  // === 圖片 hover 預覽：滑鼠指住圖片交付物時顯示浮動預覽 ===
+  const [hoverPreview, setHoverPreview] = useState<{ url: string; name: string; x: number; y: number } | null>(null);
+
+  // 用副檔名判斷係咪圖片檔（外部網址如 Figma 唔會誤觸）
+  const isImageFile = (url: string, name: string) =>
+    /\.(png|jpe?g|gif|webp|svg|avif|bmp)(\?.*)?$/i.test(url) ||
+    /\.(png|jpe?g|gif|webp|svg|avif|bmp)$/i.test(name);
+
+  const handlePreviewEnter = (e: React.MouseEvent, doc: any) => {
+    if (!isImageFile(doc.url || "", doc.name || "")) return;
+    setHoverPreview({ url: doc.url, name: doc.name, x: e.clientX, y: e.clientY });
+  };
+  const handlePreviewMove = (e: React.MouseEvent) => {
+    setHoverPreview((prev) => (prev ? { ...prev, x: e.clientX, y: e.clientY } : prev));
+  };
+  const handlePreviewLeave = () => setHoverPreview(null);
+
   // OSS 簽名與建立 Deliverable
   const getSignature = trpc.Deliverable.getOssUploadSignature.useMutation();
   const createDeliverable = trpc.Deliverable.createDeliverable.useMutation({
@@ -61,13 +78,24 @@ export default function PhaseManager({ projectId }: { projectId: string }) {
     try {
       setUploadingPhaseId(phaseId);
 
-      const { uploadUrl, publicUrl, fileKey } = await getSignature.mutateAsync({ fileName: file.name });
+      // 冇 extension 嘅檔案 file.type 會係空字串，統一 fallback 避免簽名同實際 header 唔一致
+      const contentType = file.type || "application/octet-stream";
 
-      await fetch(uploadUrl, {
+      const { uploadUrl, publicUrl, fileKey } = await getSignature.mutateAsync({
+        fileName: file.name,
+        contentType,
+      });
+
+      const res = await fetch(uploadUrl, {
         method: "PUT",
         body: file,
-        headers: { "Content-Type": file.type },
+        headers: { "Content-Type": contentType },
       });
+
+      // fetch 唔會喺 4xx/5xx 自動 throw，要自己檢查，唔係會靜靜雞失敗仲照存 DB 記錄
+      if (!res.ok) {
+        throw new Error(`上傳 OSS 失敗 (狀態碼: ${res.status})`);
+      }
 
       await createDeliverable.mutateAsync({
         phaseId,
@@ -365,6 +393,9 @@ const handleToggleStatus = (phaseId: string, currentStatus: string) => {
                             href={doc.url}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onMouseEnter={(e) => handlePreviewEnter(e, doc)}
+                            onMouseMove={handlePreviewMove}
+                            onMouseLeave={handlePreviewLeave}
                             className="text-blue-600 hover:underline flex-1 truncate"
                           >
                             {doc.name}
@@ -384,6 +415,23 @@ const handleToggleStatus = (phaseId: string, currentStatus: string) => {
             </div>
           </div>
         ))
+      )}
+
+      {/* 圖片 hover 預覽（跟住滑鼠浮動） */}
+      {hoverPreview && (
+        <div
+          className="fixed z-50 pointer-events-none"
+          style={{
+            left: Math.min(hoverPreview.x + 16, (typeof window !== "undefined" ? window.innerWidth : 1200) - 220),
+            top: Math.min(hoverPreview.y + 16, (typeof window !== "undefined" ? window.innerHeight : 800) - 220),
+          }}
+        >
+          <img
+            src={hoverPreview.url}
+            alt={hoverPreview.name}
+            className="max-w-[200px] max-h-[200px] rounded-lg border border-gray-300 bg-white shadow-xl object-contain"
+          />
+        </div>
       )}
 
       {/* 新增：詳細資訊 Modal */}
